@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cube Coach</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Cube Coach</h1>
+    <div class="tools">
+      <label class="pick">Start at
+        <select id="practice">
+          <option value="1">Step 1 · full scramble</option>
+          <option value="2">Step 2 · white corners</option>
+          <option value="3">Step 3 · middle layer</option>
+          <option value="4">Step 4 · yellow cross</option>
+          <option value="5">Step 5 · yellow edges</option>
+          <option value="6">Step 6 · place corners</option>
+          <option value="7">Step 7 · twist corners</option>
+        </select>
+      </label>
+      <button id="newBtn" class="btn">New scramble</button>
+      <label class="check"><input type="checkbox" id="coachToggle" checked> Coach</label>
+    </div>
+  </header>
+
+  <main>
+    <section id="left">
+      <div id="stage">
+        <div id="cube"></div>
+        <div id="toast" aria-live="polite"></div>
+      </div>
+      <ul class="how">
+        <li><b>Drag a sticker</b> to turn that layer</li>
+        <li><b>Drag beside the cube</b> to spin all of it</li>
+        <li><b>Click the white arrow</b> or press <kbd>Space</kbd> to make the coach's move</li>
+      </ul>
+      <div id="pad"></div>
+    </section>
+
+    <aside id="coach">
+      <ol id="roadmap"></ol>
+      <div id="intro"></div>
+      <div id="now">
+        <div class="goalrow">
+          <div class="goaltext">
+            <div id="eyebrow" class="eyebrow"></div>
+            <p id="goal"></p>
+            <button id="guideBtn" class="linkbtn">Read the guide for this step</button>
+          </div>
+          <div id="goalpics"></div>
+        </div>
+
+        <div id="task"></div>
+        <div id="legend"><span class="key hlkey"></span> the piece to move <span class="key tgkey"></span> where it belongs</div>
+
+        <div id="bubble">
+          <div id="partno" class="goalhead"></div>
+          <h2 id="title"></h2>
+          <p id="why"></p>
+          <div id="chips" class="chips"></div>
+          <div id="nextline"></div>
+          <p id="movenote"></p>
+          <div class="row">
+            <button id="showBtn" class="btn primary">Do it for me <kbd>Space</kbd></button>
+            <button id="hintBtn" class="btn" hidden>Hint</button>
+            <button id="watchBtn" class="btn">Watch these moves first</button>
+            <button id="undoBtn" class="btn">Undo <kbd>Z</kbd></button>
+          </div>
+          <div id="feedback" aria-live="polite"></div>
+        </div>
+
+        <div id="stopbox" role="alertdialog" aria-labelledby="stopTitle" hidden>
+          <div class="stoptag">Hold on</div>
+          <h3 id="stopTitle"></h3>
+          <div id="stopBody"></div>
+          <div class="row">
+            <button id="stopUndo" class="btn primary">Take it back <kbd>Space</kbd></button>
+            <button id="stopKeep" class="linkbtn">Keep it anyway</button>
+          </div>
+        </div>
+      </div>
+      <div class="opts">
+        <label class="check"><input type="checkbox" id="arrowsToggle" checked> Show me each move</label>
+        <label class="check"><input type="checkbox" id="padToggle"> Move buttons</label>
+      </div>
+    </aside>
+  </main>
+</div>
+<script src="js/cube.js"></script>
+<script src="js/solver.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
